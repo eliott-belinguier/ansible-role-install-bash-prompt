@@ -1,0 +1,12 @@
+---
+- name: Ensure custom configuration block is absent from bashrc
+  blockinfile:
+    path: "{{ bashrc_target_file }}"
+    marker: "# {mark} {{ bashrc_prompt_marker_name }}"
+    state: absent
+    backup: yes
+
+- name: Ensure custom prompt script is removed
+  file:
+    path: "{{ bash_prompt_target_file }}"
+    state: absent

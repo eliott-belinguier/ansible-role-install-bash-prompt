@@ -1,0 +1,3 @@
+---
+bash_prompt_target_file: /etc/bash.prompt
+bashrc_target_file: /etc/bash.bashrc

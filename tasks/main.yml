@@ -1,0 +1,13 @@
+---
+- name: Validate 'bash_prompt_state' variable
+  fail:
+    msg: "The variable 'bash_prompt_state' is required and must be set to 'present' or 'absent'."
+  when: bash_prompt_state is not defined or bash_prompt_state not in ['present', 'absent']
+
+- name: Execute installation tasks
+  include_tasks: install.yml
+  when: bash_prompt_state == 'present'
+
+- name: Execute uninstallation tasks
+  include_tasks: uninstall.yml
+  when: bash_prompt_state == 'absent'
